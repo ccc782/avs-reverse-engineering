@@ -7,6 +7,29 @@
 **先读**：[`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md) —— 全部数字来自本仓库脚本对真机二进制的实跑。
 **审阅结论**：[`AUDIT.md`](AUDIT.md) —— 本仓逐文件审计 + 两个仓库的交叉审计。
 
+## 2026-12-02 更新：剪映 11.8 全量逆向包
+
+新增 [`jianying-11.8-20261202/`](jianying-11.8-20261202/)：
+
+- 目标版本 **JianyingPro 11.8.0.14778**，同时保留 11.6 / 11.7 的基线证据。
+- 总目录：[`jianying-11.8-20261202/README.md`](jianying-11.8-20261202/README.md)（原 `剪映逆向-INDEX.md`）。
+- 新增文档：`CAPTURE-1220.md`（12-02 实机抓取）、`UI-SOURCE.md`（1767 个 QML 类型）、`SPEAKER-CUT.md`（智能剪口播全链路）、`TIMELINE-KERNEL.md`（帧坐标与双模型）。
+- 明文 AI 粗剪源码：`rea2/skill-source/studioagent/skills/`。
+- 361 个素材包、19,033 个文件的完整二进制/素材归档不放进 Git 树；通过 GitHub Release 附件提供。
+- 发布页：[`releases/tag/jianying-11.8-20261202`](https://github.com/ccc782/avs-reverse-engineering/releases/tag/jianying-11.8-20261202)。
+
+Release 附件：
+
+| 文件 | 大小 | 内容 |
+| --- | ---: | --- |
+| `jianying-rea-full-20261202.zip` | 275.9 MiB / 289,253,967 B | 全量：两轮文档 + 脚本 + 证据 + 361 个素材包 |
+| `jianying-rea-lite-20261202.zip` | 1.6 MiB | 文档 + 脚本 + AI 粗剪源码，传阅用 |
+| `jianying-rea-full-20261124.zip` | 84.5 MiB | 11.6 基线全量包 |
+| `jianying-rea-docs-20261124.zip` | 49.2 MiB | 11.6 文档包 |
+| `jianying-rea-lite-20261124.zip` | 1.0 MiB | 11.6 轻量包 |
+
+校验值见 [`jianying-11.8-20261202/packages/SHA256SUMS.txt`](jianying-11.8-20261202/packages/SHA256SUMS.txt)。
+
 ---
 
 ## 战果一览
@@ -95,6 +118,7 @@ python ae/rifx_parse.py --selftest
 | 软件 | 版本 | 环境 |
 | --- | --- | --- |
 | 剪映专业版 | 11.7.0.14652 | 官方安装包解包到隔离目录，数据目录重定向 |
+| 剪映专业版 | 11.8.0.14778 | 12-02 实机抓取；见 `jianying-11.8-20261202/` |
 | DaVinci Resolve | 21.2 build 6 | `msiexec /a` 展开到隔离目录 |
 | After Effects | 27.0 | 本机未装，按公开 RIFX 规格实现 + 自造样本自检 |
 

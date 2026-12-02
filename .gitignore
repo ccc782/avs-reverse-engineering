@@ -6,6 +6,7 @@ reports/*.txt
 *.dll
 *.msi
 *.zip
+!jianying-11.8-20261202/packages/jianying-rea-lite-20261202.zip
 *.7z
 *.pdf
 *.cab
